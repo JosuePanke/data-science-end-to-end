@@ -1,22 +1,23 @@
 import pandas as pd
 
-# TODO: la misma ruta que usaste en la exploracion de la Semana 8.
-datos = pd.read_csv("TODO_ruta_del_archivo.csv")
+datos = pd.read_csv('./plantilla-features/datos/obt_muestra.csv')
 
-# TODO: la columna que tu modelo va a predecir.
-OBJETIVO = "TODO_columna_objetivo"
+OBJETIVO = 'y_salidas_prox_60m'
 
-# TODO, feature 1: crea la columna a partir de una o mas columnas
-# existentes.
-# datos["TODO_feature_1"] = ...
+datos = datos.dropna(subset=[OBJETIVO]).copy()
 
-# TODO, feature 2.
-# datos["TODO_feature_2"] = ...
+print('Filas con objetivo:', len(datos))
+print('Meses en la muestra:', datos['fecha'].str[:7].unique())
 
-# Evidencia: compara el objetivo segun cada feature nueva.
-# Si es numerica, su correlacion con el objetivo:
-# print(datos[["TODO_feature_1", OBJETIVO]].corr())
-# Si es categorica o binaria, el objetivo promedio por grupo:
-# print(datos.groupby("TODO_feature_2")[OBJETIVO].mean())
+datos['es_pico_laboral'] = (datos['es_hora_pico'] & datos['es_dia_laboral']).astype(int)
 
-print(datos.head())
+datos['salidas_historicas'] = datos[['salidas_mismo_momento_ayer', 'salidas_mismo_momento_semana_pasada']].mean(axis=1)
+
+print(datos.groupby('es_pico_laboral')[OBJETIVO].agg(['mean', 'count']).round(2))
+print(datos.groupby(['es_dia_laboral', 'es_hora_pico'])[OBJETIVO].mean().round(2))
+
+print(datos[['salidas_historicas', 'salidas_mismo_momento_semana_pasada', OBJETIVO]].corr()[OBJETIVO].round(3))
+print('Vacios en salidas_mismo_momento_semana_pasada:', datos['salidas_mismo_momento_semana_pasada'].isna().sum())
+print('Vacios en salidas_historicas:', datos['salidas_historicas'].isna().sum())
+
+print(datos[['estacion_codigo', 'fecha', 'etiqueta', 'es_pico_laboral', 'salidas_historicas', OBJETIVO]].head())

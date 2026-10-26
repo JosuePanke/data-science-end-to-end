@@ -1,0 +1,14 @@
+services:
+  python-app:
+    build: .
+    container_name: semana09
+  ejercicio2:
+    build: .
+    container_name: semana09-ejercicio2
+    command: ["python3", "./plantilla-ejercicio2/features_de_zona.py"]
+  ejercicio3:
+    build: .
+    container_name: semana09-ejercicio3
+    command: ["python3", "./plantilla-features/features_proyecto.py"]
+    volumes:
+      - ../semana-08-sesion-02/plantilla-eda/datos:/app/plantilla-features/datos

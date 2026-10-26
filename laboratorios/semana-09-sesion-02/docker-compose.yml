@@ -1,0 +1,14 @@
+services:
+  python-app:
+    build: .
+    container_name: semana09-s2
+  ejercicio2:
+    build: .
+    container_name: semana09-s2-ejercicio2
+    command: ["python3", "./plantilla-ejercicio2/pipeline_completo.py"]
+  ejercicio3:
+    build: .
+    container_name: semana09-s2-ejercicio3
+    command: ["python3", "./plantilla-pipeline/pipeline_proyecto.py"]
+    volumes:
+      - ../semana-08-sesion-02/plantilla-eda/datos:/app/plantilla-pipeline/datos
