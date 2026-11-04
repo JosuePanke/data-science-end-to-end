@@ -1,0 +1,4 @@
+modelo,mae_entrenamiento,mae_prueba,brecha,segundos
+linea base ultima hora,2.0468,2.1555,0.1087,0.0
+ridge,1.6932,1.763,0.0698,1.515
+gradient boosting,1.5685,1.6438,0.0753,25.544

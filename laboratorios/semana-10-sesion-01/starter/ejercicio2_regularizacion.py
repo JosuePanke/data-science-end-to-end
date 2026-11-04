@@ -76,22 +76,46 @@ def evaluar(nombre, modelo, grado_interacciones=None):
     return pipeline
 
 
-# TODO 1: la misma linea base del Ejercicio 1, con el nombre "linea base".
-
-# TODO 2: una regresion lineal sobre las interacciones de grado 3, con el
-# nombre "lineal grado 3". Guarda en columnas_grado_3 cuantas columnas
-# recibe el modelo (el atributo n_output_features_ del paso
-# "interacciones" del pipeline que devuelve evaluar).
 columnas_grado_3 = None
-
-# TODO 3: la misma regresion, regularizada con Ridge(alpha=10.0), con el
-# nombre "ridge grado 3".
-
-# Paso 4: un ensamblaje por boosting, con el nombre "gradient boosting".
-
-# Paso 5: guarda la tabla en resultados_ejercicio2.csv y deja en "mejor"
-# el nombre del modelo con menor error en prueba.
 mejor = None
+
+
+def main():
+    # La comprobacion de abajo lee estas dos variables, por eso son globales.
+    global columnas_grado_3, mejor
+
+    # TODO 1: la misma linea base del Ejercicio 1, con el nombre "linea base".
+    linea_base = DummyRegressor(strategy="median")
+    evaluar("linea base", linea_base)
+
+    # TODO 2: una regresion lineal sobre las interacciones de grado 3, con el
+    # nombre "lineal grado 3". Guarda en columnas_grado_3 cuantas columnas
+    # recibe el modelo (el atributo n_output_features_ del paso
+    # "interacciones" del pipeline que devuelve evaluar).
+    lineal = LinearRegression()
+    pipeline_lineal = evaluar("lineal grado 3", lineal, grado_interacciones=3)
+    columnas_grado_3 = pipeline_lineal.named_steps["interacciones"].n_output_features_
+
+    # TODO 3: la misma regresion, regularizada con Ridge(alpha=10.0), con el
+    # nombre "ridge grado 3".
+    ridge = Ridge(alpha=10.0)
+    evaluar("ridge grado 3", ridge, grado_interacciones=3)
+
+    # Paso 4: un ensamblaje por boosting, con el nombre "gradient boosting".
+    boosting = GradientBoostingRegressor(random_state=42)
+    evaluar("gradient boosting", boosting)
+
+    # Paso 5: guarda la tabla en resultados_ejercicio2.csv y deja en "mejor"
+    # el nombre del modelo con menor error en prueba.
+    tabla = pd.DataFrame(resultados)
+    tabla.to_csv("resultados_ejercicio2.csv", index=False)
+    print()
+    print(tabla.to_string(index=False))
+    mejor = tabla.loc[tabla["mae_prueba"].idxmin(), "modelo"]
+
+
+if __name__ == "__main__":
+    main()
 
 
 def comprobar(numero, condicion):
