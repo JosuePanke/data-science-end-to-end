@@ -1,0 +1,47 @@
+Estimas cuantas bicicletas van a salir de una estacion de Ecobici en la proxima hora. Cada fila es una franja de 15 minutos de una estacion: el dia, la hora, las salidas de esa franja, de la ultima hora, de ayer y de la semana pasada a la misma hora, y la capacidad de la estacion. Abajo hay 30 franjas con sus salidas de la proxima hora y 10 sin ese dato. Responde solo con 10 numeros, uno por linea, en el mismo orden, sin texto adicional. Si un valor esta vacio, no se conoce.
+
+Franjas con salidas de la proxima hora:
+nombre_dia,hora,salidas,salidas_ultima_hora,salidas_mismo_momento_ayer,salidas_mismo_momento_semana_pasada,capacidad_actual,salidas_proxima_hora
+Sabado,10,1,8.0,1.0,3.0,39,4.0
+Viernes,2,0,0.0,0.0,,23,0.0
+Domingo,1,0,0.0,0.0,0.0,31,0.0
+Sabado,7,0,1.0,0.0,2.0,23,2.0
+Sabado,10,0,3.0,0.0,1.0,33,0.0
+Viernes,8,0,9.0,0.0,1.0,23,4.0
+Jueves,11,0,5.0,2.0,1.0,23,4.0
+Lunes,20,0,4.0,0.0,0.0,23,4.0
+Lunes,13,1,3.0,2.0,,31,2.0
+Sabado,0,0,0.0,,,35,0.0
+Jueves,20,2,4.0,1.0,0.0,11,2.0
+Jueves,6,0,0.0,1.0,0.0,70,0.0
+Domingo,13,4,18.0,0.0,7.0,27,21.0
+Sabado,23,0,5.0,,,70,1.0
+Domingo,19,2,5.0,0.0,,27,7.0
+Domingo,5,0,0.0,0.0,0.0,31,0.0
+Viernes,17,2,1.0,0.0,,23,1.0
+Martes,2,0,0.0,0.0,0.0,23,0.0
+Lunes,10,0,5.0,0.0,,35,0.0
+Miercoles,0,0,0.0,0.0,0.0,30,1.0
+Domingo,1,0,0.0,0.0,,27,0.0
+Martes,13,1,2.0,0.0,2.0,23,5.0
+Lunes,9,3,6.0,1.0,1.0,27,5.0
+Domingo,11,4,7.0,0.0,0.0,33,2.0
+Lunes,11,1,4.0,1.0,0.0,27,2.0
+Miercoles,23,0,0.0,0.0,,27,0.0
+Jueves,4,0,0.0,0.0,0.0,23,0.0
+Sabado,14,0,1.0,,,27,2.0
+Lunes,6,4,1.0,0.0,0.0,23,7.0
+Miercoles,22,1,0.0,0.0,0.0,27,3.0
+
+Franjas sin salidas de la proxima hora:
+nombre_dia,hora,salidas,salidas_ultima_hora,salidas_mismo_momento_ayer,salidas_mismo_momento_semana_pasada,capacidad_actual
+Sabado,0,0,4.0,0.0,0.0,23
+Jueves,14,0,9.0,4.0,2.0,45
+Viernes,3,0,0.0,0.0,0.0,19
+Lunes,17,1,5.0,1.0,1.0,31
+Lunes,1,0,2.0,0.0,0.0,23
+Martes,11,1,1.0,1.0,1.0,21
+Martes,1,0,0.0,0.0,0.0,31
+Domingo,10,0,5.0,0.0,1.0,21
+Viernes,14,2,2.0,2.0,2.0,23
+Martes,21,1,0.0,1.0,0.0,31

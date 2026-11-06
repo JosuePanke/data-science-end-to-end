@@ -1,0 +1,4 @@
+modelo,mae_prueba,mae_muestra_10,segundos,parametros
+gradient boosting,1.6438,1.5977,27.232,
+red neuronal,1.6132,1.7801,469.254,1729.0
+LLM,,1.2,,

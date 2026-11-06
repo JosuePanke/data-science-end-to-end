@@ -1,0 +1,5 @@
+validacion,mae_promedio,desviacion,pliegues,costo_promedio
+"temporal, red neuronal",1.6028,0.0518,"[1.59, 1.66, 1.66, 1.55, 1.55]",2.4139
+"temporal, gradient boosting",1.6176,0.0625,"[1.55, 1.68, 1.71, 1.58, 1.58]",2.4114
+"aleatorio, red neuronal",1.5635,0.0165,"[1.58, 1.58, 1.56, 1.54, 1.55]",2.3415
+"aleatorio, gradient boosting",1.5966,0.0054,"[1.6, 1.59, 1.6, 1.6, 1.59]",2.3949

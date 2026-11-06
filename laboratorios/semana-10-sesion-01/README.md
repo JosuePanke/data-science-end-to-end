@@ -28,7 +28,7 @@ _(tu respuesta)_
 
 Ya tienes los datos listos para entrenar. Si entrenas dos modelos sobre el mismo conjunto y uno da un error mucho menor en entrenamiento que en prueba, ¿qué le está pasando?
 
-_(tu respuesta)_
+Se está sobreajustando. Aprendió de memoria los datos de entrenamiento, incluso el ruido, y no sabe responder bien con datos nuevos.
 
 ## Ejercicio 1: línea base, un árbol y un bosque
 
@@ -36,19 +36,29 @@ Notebook: [`starter/ejercicio1_linea_base_y_ensamblaje.ipynb`](./starter/ejercic
 
 **Respuesta 1 (TODO 1):** la línea base predice siempre la mediana de la tarifa. ¿Cuánto esperas que se equivoque en promedio? ¿Para qué sirve un modelo que no usa ninguna columna?
 
-_(tu respuesta)_
+Espero que se equivoque unos 12 o 13 dólares por viaje, porque las tarifas van de 2 a 78 dólares y la mediana queda lejos de muchas. Sirve como punto de comparación: cualquier modelo que valga la pena tiene que equivocarse bastante menos que eso.
 
 **Respuesta 2 (TODO 2):** un árbol sin límite puede seguir partiendo los datos hasta dejar un viaje por hoja. ¿Qué error esperas en entrenamiento, y qué esperas en prueba?
 
-_(tu respuesta)_
+En entrenamiento casi cero, porque cada viaje queda en su propia hoja y el árbol se lo aprende de memoria. En prueba un error mucho mayor, porque los viajes nuevos no son idénticos a los que memorizó.
 
 **Respuesta 3 (TODO 3 y 4):** ¿qué esperas que pase con la brecha entre entrenamiento y prueba al limitar la profundidad? ¿Y con 200 árboles promediados?
 
-_(tu respuesta)_
+Al limitar la profundidad la brecha se achica, porque el árbol ya no puede memorizar cada viaje. Con 200 árboles promediados espero un mejor error en prueba que con un solo árbol sin límite, porque los errores de cada árbol se compensan entre sí.
 
 **Lo que confirmó la tabla, TODO por TODO:**
 
-_(anota el error en entrenamiento, en prueba y la brecha de cada modelo)_
+El script [starter/ejercicio1_linea_base_y_ensamblaje.py](./starter/ejercicio1_linea_base_y_ensamblaje.py) se corre con python3 desde la carpeta starter.
+
+La línea base se equivoca 13.1998 en entrenamiento y 12.5308 en prueba, con una brecha de menos 0.6690.
+
+El árbol sin límite se equivoca 0.0029 en entrenamiento y 1.7017 en prueba, con una brecha de 1.6988.
+
+El árbol con max_depth=8 se equivoca 1.0098 en entrenamiento y 1.2728 en prueba, con una brecha de 0.2630.
+
+El bosque aleatorio se equivoca 0.4739 en entrenamiento y 1.3016 en prueba, con una brecha de 0.8276.
+
+El árbol sin límite casi no se equivoca en entrenamiento pero es el peor en prueba. Limitarlo a profundidad 8 bajó la brecha de 1.70 a 0.26 y fue el mejor en prueba. El bosque mejoró mucho al árbol sin límite, aunque quedó un poco detrás del árbol limitado.
 
 ## Durante el ConcepTest
 
@@ -70,23 +80,25 @@ Solo o en pareja. Notebook: [`starter/ejercicio2_regularizacion.ipynb`](./starte
 
 **Respuesta 1:** ¿cuántas columnas recibe la regresión con interacciones de grado 3, y cuántas filas de entrenamiento hay? ¿Qué tiene que ver esa comparación con el error en prueba que obtuviste?
 
-_(tu respuesta)_
+Recibe 3275 columnas y solo hay 2380 filas de entrenamiento. Con más columnas que filas la regresión puede ajustar cada viaje casi a la perfección, así que en entrenamiento se equivoca 0.98 pero en prueba el error se dispara a más de 2 mil millones de dólares.
 
 **Respuesta 2:** ¿qué cambió entre `lineal grado 3` y `ridge grado 3` en el error de entrenamiento, y qué cambió en el de prueba? ¿Por qué Ridge empeora un poco en entrenamiento?
 
-_(tu respuesta)_
+En entrenamiento pasó de 0.9756 a 1.0272, un poco peor. En prueba pasó de más de 2 mil millones a 1.3209. Ridge castiga los coeficientes muy grandes, así que ya no puede ajustar cada viaje de memoria. Pierde un poco en entrenamiento pero gana muchísimo con viajes nuevos.
 
 **Respuesta 3:** ¿qué modelo quedó mejor en prueba? ¿Cuánto mejor que la línea base?
 
-_(tu respuesta)_
+El gradient boosting, con 1.2754 en prueba. La línea base se equivoca 12.5308, así que el boosting se equivoca unos 11.26 dólares menos por viaje, casi 10 veces menos.
 
 **Si terminas antes:** la brecha de la línea base es negativa (se equivoca menos en prueba que en entrenamiento). ¿Cómo puede pasar eso con un modelo que no aprende nada?
 
-_(tu respuesta)_
+Por suerte en la división. Los viajes que cayeron en prueba tienen tarifas que, en promedio, quedan un poco más cerca de la mediana que los de entrenamiento. No es que el modelo sea mejor con datos nuevos.
 
 ## Ejercicio 3: los primeros modelos de tu proyecto
 
 Usa tu pipeline de la Semana 9, Sesión 2, con la misma división de entrenamiento y prueba. Esta vez no hay plantilla: escribe el notebook tú.
+
+Mi proyecto es Ecobici, con la muestra de un mes (agosto 2026) de la Semana 8. Lo hice como script en [proyecto/modelos_proyecto.py](./proyecto/modelos_proyecto.py), se corre con python3 desde la carpeta proyecto y escribe [proyecto/resultados_proyecto.csv](./proyecto/resultados_proyecto.csv). Divide por fecha: entrena con los días 1 al 24 y prueba con los días 25 al 31.
 
 ### Entregable 1: `modelos_proyecto.ipynb`
 
@@ -104,19 +116,19 @@ Una fila por modelo, con la métrica de tu proyecto en entrenamiento y en prueba
 
 **¿Cuál es tu línea base, y por qué esa y no otra?**
 
-_(tu respuesta)_
+La regla "la próxima hora salen tantas bicis como en la última hora". Mi proyecto predice una serie en el tiempo, y esa regla es lo que haría alguien sin modelo. Es más difícil de superar que la mediana, así que si un modelo le gana, de verdad aporta algo.
 
 **¿Alguno de tus modelos se sobreajusta? Muestra la evidencia con números de tu tabla.**
 
-_(tu respuesta)_
+No. Las brechas son pequeñas: 0.11 en la línea base, 0.07 en Ridge (1.6932 contra 1.7630) y 0.08 en el gradient boosting (1.5685 contra 1.6438).
 
 **¿Qué regularización aplicaste (o por qué no hizo falta), y qué cambió en la tabla?**
 
-_(tu respuesta)_
+Usé Ridge con alpha 10 para el modelo lineal. No hizo falta más, porque con 154 mil filas y pocas columnas el modelo no tiene cómo memorizar los datos, y la brecha quedó en 0.07.
 
 **¿Cuánto mejora tu mejor modelo a la línea base?**
 
-_(tu respuesta)_
+El gradient boosting se equivoca 1.6438 bicis por hora en prueba y la línea base 2.1555. Son 0.51 bicis menos, un 24 % mejor.
 
 ## Antes de la próxima sesión
 
@@ -124,4 +136,4 @@ _(tu respuesta)_
 
 Para estimar la tarifa de un viaje, podrías entrenar un ensamblaje, entrenar una red neuronal o escribirle a un LLM los datos del viaje y pedirle un número. ¿Qué tendrías que medir de cada opción, además del error, para decidir cuál usar en la app de taxis?
 
-_(tu respuesta)_
+Cuánto tarda en responder, cuánto cuesta cada predicción, si da siempre el mismo número para el mismo viaje y si se puede explicar por qué dio esa tarifa.
