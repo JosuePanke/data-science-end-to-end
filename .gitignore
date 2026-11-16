@@ -47,5 +47,10 @@ mlartifacts/
 # Material reemplazado (no se sube)
 _to_delete/
 
+# Registros del servicio y del monitoreo (Semana 13): se regeneran al correr
+predicciones.jsonl
+cobros.csv
+modelo_version.txt
+
 # Muestra de la OBT del proyecto exportada para la Semana 8
 laboratorios/semana-08-sesion-02/plantilla-eda/datos/
