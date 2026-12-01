@@ -53,7 +53,19 @@ class Metricas:
         # (cuantas respondieron 500 o mas), y "latencia_p50_ms" y
         # "latencia_p95_ms" (np.percentile, redondeadas a 2 decimales).
         # Sin peticiones, las dos latencias son None.
-        return {}
+
+        p50 = p95 = None
+        if self.latencias_ms:
+            p50 = round(float(np.percentile(self.latencias_ms, 50)), 2)
+            p95 = round(float(np.percentile(self.latencias_ms, 95)), 2)
+
+        return {
+            "peticiones": len(self.codigos),
+            "errores_validacion": sum(codigo == 422 for codigo in self.codigos),
+            "errores_servidor": sum(codigo >= 500 for codigo in self.codigos),
+            "latencia_p50_ms": p50,
+            "latencia_p95_ms": p95,
+        }
 
 
 metricas = Metricas()
@@ -69,7 +81,11 @@ async def medir(request: Request, call_next):
     # TODO 1: toma el tiempo antes y despues de call_next con time.perf_counter(),
     # y registra en metricas la latencia en milisegundos y el codigo de la
     # respuesta (respuesta.status_code).
-    return await call_next(request)
+
+    inicio = time.perf_counter()
+    respuesta = await call_next(request)
+    metricas.registrar((time.perf_counter() - inicio) * 1000, respuesta.status_code)
+    return respuesta
 
 
 class Viaje(BaseModel):
@@ -101,4 +117,14 @@ def predecir(viaje: Viaje):
     # json.dumps de un diccionario con id_prediccion, "momento"
     # (datetime.now().isoformat()), version_modelo, los campos del viaje
     # (viaje.model_dump(mode="json")) y "tarifa_estimada".
+
+    with open(RUTA_REGISTRO, "a") as archivo:
+        archivo.write(json.dumps({
+            "id_prediccion": id_prediccion,
+            "momento": datetime.now().isoformat(),
+            "version_modelo": version_modelo,
+            **viaje.model_dump(mode="json"),
+            "tarifa_estimada": tarifa,
+        }) + "\n")
+
     return {"id_prediccion": id_prediccion, "tarifa_estimada": tarifa, "version_modelo": version_modelo}

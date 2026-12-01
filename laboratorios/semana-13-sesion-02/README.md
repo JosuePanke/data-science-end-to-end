@@ -26,7 +26,7 @@ _(tu respuesta)_
 
 Tu servicio responde en unos milisegundos, `/salud` dice que todo está bien, y cada tarifa dice qué versión la calculó. ¿Qué le pasa a un modelo que responde rápido pero cada vez peor? ¿Cómo te enterarías?
 
-_(tu respuesta)_
+Sigue respondiendo y nada falla, pero sus predicciones se alejan de lo real. Solo me enteraría comparando lo que predijo con lo que pasó de verdad, como la tarifa que se cobró al final, y vigilando ese error semana a semana.
 
 ## Ejercicio 1: la tarifa, instrumentada
 
@@ -43,23 +43,23 @@ pytest -v
 
 **Respuesta 1 (antes de los TODO):** los 1156 viajes recibieron su tarifa. ¿Qué dicen `/metricas` y `desempeno.py`? ¿Qué podrías afirmar sobre el servicio en noviembre?
 
-_(tu respuesta)_
+/metricas responde un diccionario vacío y desempeno.py se detiene porque no existe predicciones.jsonl. Lo único que podría afirmar es que el servicio respondió, pero no cuánto tardó, cuántas peticiones fallaron ni si las tarifas fueron buenas.
 
 **Respuesta 2 (TODO 1 y 2):** antes de correr la simulación, ¿qué latencia p95 esperas, y cuántos errores de validación? ¿Esperas que la latencia cambie entre la primera y la última semana del mes?
 
-_(tu respuesta)_
+Espero una latencia p95 de unos pocos milisegundos, porque el modelo es chico y cada petición es un solo viaje. Errores de validación espero 3, las peticiones mal formadas que manda la simulación. No espero que la latencia cambie entre semanas, porque el trabajo por viaje es el mismo aunque cambien las tarifas.
 
 **Respuesta 3 (TODO 3):** el servicio devuelve `id_prediccion` y lo guarda en el registro. ¿Para qué lo necesita el sistema de cobros? ¿Qué pasaría si solo se guardaran la fecha y la tarifa estimada?
 
-_(tu respuesta)_
+Para unir cada tarifa cobrada con la tarifa que estimó el modelo para ese mismo viaje. Si solo se guardaran la fecha y la tarifa estimada, no habría forma segura de saber qué cobro corresponde a qué predicción, porque hay viajes a la misma hora, y no se podría calcular el error.
 
 **Respuesta 4 (TODO 4):** el MAE en prueba de la versión 1 fue 1.17. Antes de correr `desempeno.py`, ¿qué esperas para cada semana de noviembre?
 
-_(tu respuesta)_
+Espero un error parecido a 1.17 en todas las semanas, porque son viajes del mismo tipo que los de entrenamiento.
 
 **Lo que mostró el monitoreo:**
 
-_(anota la latencia p95, los errores de validación y de servidor, y el MAE de cada semana)_
+Los scripts se corren con python desde la carpeta starter/ejercicio1, y las 2 pruebas pasan. La simulación hizo 1159 peticiones, con una latencia p95 de 12.38 ms, 3 errores de validación y 0 errores de servidor. El MAE fue de 1.18 en la semana del 2, 1.34 en la del 9, 4.29 en la del 16 y 4.30 en la del 23. Desde el 16 el modelo se equivoca casi 3.7 veces más que en prueba, aunque el servicio siga respondiendo igual de rápido.
 
 ## Durante el ConcepTest
 
@@ -81,23 +81,27 @@ Solo o en pareja. Carpeta: [`starter/ejercicio2/`](./starter/ejercicio2/). El se
 
 **Respuesta 1:** el reporte da tres tipos de alerta. ¿Cuáles son de sistema y cuáles de modelo? ¿El día de la latencia alta coincide con alguna semana de recall bajo?
 
-_(tu respuesta)_
+La de latencia es de sistema: el 10 de noviembre la latencia p95 fue de 78.2 ms. Las otras dos son de modelo: la tasa de alertas baja, que es indirecta, en las semanas del 16 y del 23, y el recall bajo en la semana del 16, con 0.276. El día de la latencia alta no coincide, cae en la semana del 9, que tuvo un recall normal de 0.736.
 
 **Respuesta 2:** la tasa de alertas se puede calcular el mismo día; el recall, tres semanas después. ¿Qué semana mostró primero el problema la tasa de alertas, y cuándo lo confirmó el recall? ¿Por qué la tasa de alertas no alcanza para decir que el modelo empeoró?
 
-_(tu respuesta)_
+La tasa de alertas mostró el problema en la semana del 16, cuando bajó a 0.050 contra 0.0758 de referencia, y se podía ver esa misma semana. El recall lo confirmó recién el 13 de diciembre, cuando ya se habían confirmado todos los fraudes de esa semana. La tasa de alertas sola no alcanza, porque puede bajar también si llegan menos fraudes, y eso no sería un problema del modelo.
 
 **Respuesta 3:** ¿por qué el reporte no muestra el recall de la semana del 23 de noviembre, si ya hay fraudes confirmados de esa semana?
 
-_(tu respuesta)_
+Porque esa semana todavía no está madura. Un fraude puede tardar hasta 21 días en confirmarse, y para la semana del 23 eso se cumple recién el 20 de diciembre. Si se calculara hoy, faltarían fraudes por confirmar y el recall saldría engañoso.
 
 **Si terminas antes:** cambia `HOY` a `"2026-11-30"` y vuelve a correr. ¿Qué semanas tienen recall? ¿Desde qué día el reporte puede mostrar la caída del recall de la semana del 16?
 
-_(tu respuesta)_
+Solo la semana del 2 de noviembre tiene recall, con 0.767. La caída de la semana del 16 se puede mostrar desde el 13 de diciembre, que es su domingo 22 más 21 días.
 
 ## Ejercicio 3: el monitoreo de tu proyecto
 
 Usa tu proyecto en [`psets/proyecto/`](../../psets/README.md) y el servicio de las dos sesiones anteriores. Esta vez no hay plantilla.
+
+Mi proyecto es Ecobici, con la muestra de un mes (agosto 2026). Lo hice en [proyecto/](./proyecto/), partiendo del servicio de la sesión pasada con la versión 1 en producción. El servicio guarda cada predicción en proyecto/monitoreo/predicciones.jsonl, con la estación, la fecha y la franja para poder unirla con la verdad. [proyecto/monitoreo/simular.py](./proyecto/monitoreo/simular.py) manda 3000 franjas de la última semana de agosto, [proyecto/monitoreo/desempeno.py](./proyecto/monitoreo/desempeno.py) calcula el error por día y por versión, y las métricas que vigilo están en [proyecto/monitoreo.md](./proyecto/monitoreo.md). Las 5 pruebas pasan.
+
+En la simulación hubo 3003 peticiones, con 3 errores de validación, 0 de servidor y una latencia p95 de 6.51 ms. El error por día fue de 1.16 a 1.78 bicis por hora, cerca del 1.61 con que se aprobó la versión. El más bajo fue el sábado 29 y el más alto el lunes 31.
 
 ### Entregable 1: el servicio, instrumentado
 
@@ -115,11 +119,11 @@ Una tabla con cada métrica que vigilas: si es de sistema o de modelo, de dónde
 
 **¿Cuánto tarda en llegar la verdad en tu proyecto, y qué métrica te avisa mientras tanto?**
 
-_(tu respuesta)_
+Tarda una hora, porque hay que esperar a ver cuántas bicis salieron en la hora siguiente, y además lo que tarde en cargarse esa franja en la OBT. Mientras tanto me avisa el promedio de salidas estimadas por día: si se aleja mucho de lo normal, algo raro pasa aunque todavía no sepa el error.
 
 **¿Qué falla de tu modelo no vería ninguna de tus métricas de sistema?**
 
-_(tu respuesta)_
+Que el modelo prediga mal aunque responda rápido y sin errores. Por ejemplo un feriado, un día de lluvia o un evento grande cambian cuántas bicis salen, y el servicio seguiría respondiendo igual. También una estación vacía, donde salen 0 bicis porque no hay, no porque nadie las quiera. Eso solo se ve comparando con las salidas reales.
 
 ## Antes de la próxima sesión
 
@@ -127,4 +131,4 @@ _(tu respuesta)_
 
 Desde el 16 de noviembre, el modelo de la tarifa se equivoca casi cuatro veces más que en prueba. Los viajes que recibe el servicio son del mismo tipo que los de octubre: las mismas zonas, las mismas distancias, las mismas horas. ¿Qué cambió, entonces? ¿Lo hubieras detectado mirando solo los viajes que llegan?
 
-_(tu respuesta)_
+Cambió la relación entre los datos del viaje y la tarifa, por ejemplo una tarifa nueva o un recargo desde ese día. Los viajes son iguales pero cuestan otra cosa. Mirando solo los viajes que llegan no lo hubiera detectado, porque se ven iguales que en octubre. Solo se ve comparando la tarifa estimada con la que se cobró.

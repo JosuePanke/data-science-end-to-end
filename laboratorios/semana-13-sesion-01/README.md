@@ -26,7 +26,7 @@ _(tu respuesta)_
 
 La sesión pasada, tu servicio cargaba `modelo.joblib`. Si la semana que viene reentrenas y vuelves a exportar, el archivo se reemplaza. Si mañana un usuario reclama por una predicción de hoy, ¿cómo sabrías qué modelo la produjo? ¿Y cómo volverías al modelo anterior si el nuevo resulta peor?
 
-_(tu respuesta)_
+Con solo el archivo no lo sabría, porque se reemplaza y no dice de qué corrida salió. Habría que guardar cada modelo como una versión en un registro y que cada predicción diga qué versión la calculó. Para volver atrás bastaría con marcar otra vez la versión anterior como la de producción.
 
 ## Ejercicio 1: la tarifa, con registro
 
@@ -43,23 +43,23 @@ pytest -v
 
 **Respuesta 1 (antes de los TODO):** `registrar_modelo.py` dice `Version None`, `versiones.py` no imprime nada y `promover.py` termina con un error. ¿Qué dice el error, y qué te dice sobre lo que hay en el registro?
 
-_(tu respuesta)_
+Dice RESOURCE_DOES_NOT_EXIST, que el modelo de la tarifa no existe en el registro. Eso muestra que el registro está vacío: registrar_modelo.py entrena la red pero todavía no la registra, por eso dice Version None y versiones.py no tiene nada que listar.
 
 **Respuesta 2 (TODO 1):** registra dos versiones, una con 64 neuronas y otra con 8. Antes de correr `versiones.py`, ¿cuántas versiones esperas ver, y qué pasó con la primera cuando registraste la segunda?
 
-_(tu respuesta)_
+Espero ver dos versiones. A la primera no le pasó nada, sigue guardada con su número. La segunda no la reemplaza, se agrega como versión 2.
 
 **Respuesta 3 (TODO 2 y 3):** pon `produccion` en la versión 2 y levanta el servicio (`uvicorn servicio:app --port 8000`). ¿Qué versión dice `/salud`? Ahora mueve el alias a la versión 1 sin reiniciar uvicorn: ¿qué versión responde el servicio? ¿Y después de reiniciarlo?
 
-_(tu respuesta)_
+Con el alias en la versión 2, /salud dice versión 2. Al mover el alias a la versión 1 sin reiniciar, el servicio sigue respondiendo con la versión 2, porque carga el modelo una sola vez al arrancar. Después de reiniciarlo ya responde con la versión 1.
 
 **Respuesta 4 (TODO 4):** las pruebas usan un modelo de prueba y una versión inventada, `"7"`, sin servidor de MLflow. ¿Qué prueba falla antes del `TODO 4`, y qué comprueba que el `/salud` no comprobaba?
 
-_(tu respuesta)_
+Falla la prueba de que cada predicción dice qué versión la calculó. /salud solo dice qué versión cargó el servicio, en cambio esa prueba revisa que la versión venga en cada tarifa. Así quien recibe una tarifa puede saber qué modelo la calculó sin preguntarle al servicio después.
 
 **Lo que respondió el servicio:**
 
-_(anota la tarifa del viaje de Midtown al aeropuerto con la versión 2 y con la versión 1, y qué dijo `version_modelo` en cada caso)_
+La versión 1 es la red de 64 neuronas, con un error de 1.1695, y la versión 2 la red de 8 neuronas, con 1.1877. Con la versión 2 en producción, el viaje de Midtown al aeropuerto recibió 69.98 dólares y version_modelo dijo 2. Después de mover el alias a la versión 1 y reiniciar, recibió 70.07 y version_modelo dijo 1. Las dos pruebas pasan.
 
 ## Durante el ConcepTest
 
@@ -81,23 +81,25 @@ Solo o en pareja. Carpeta: [`starter/ejercicio2/`](./starter/ejercicio2/). El eq
 
 **Respuesta 1:** ¿qué versión quedó en producción, y por qué no la última que se registró?
 
-_(tu respuesta)_
+Quedó la versión 2, el gradient boosting, con un recall de 0.661. La versión 3 fue la última, pero su recall es de solo 0.102, así que detecta muchos menos fraudes y la regla no la promovió. Las cinco comprobaciones dicen OK.
 
 **Respuesta 2:** la regresión logística muy regularizada tiene la mayor precisión de las tres. ¿Por qué la regla la rechazó? ¿Qué tendría que cambiar en la regla si la empresa decide que las falsas alarmas cuestan más que los fraudes no detectados?
 
-_(tu respuesta)_
+Porque la regla solo mira el recall, y esa versión tiene una precisión de 0.667 pero un recall de 0.102, deja pasar casi todos los fraudes. Si las falsas alarmas cuestan más, la regla tendría que comparar la precisión, o mejor un costo que sume cuánto cuesta cada falsa alarma y cada fraude no detectado.
 
 **Respuesta 3:** abre el modelo `fraude-pagos` en la interfaz de MLflow (puerto 5050, pestaña **Models**). Si dentro de un mes alguien pregunta por qué la versión 3 nunca llegó a producción, ¿dónde está la respuesta?
 
-_(tu respuesta)_
+En las etiquetas de la versión 3 dentro del registro: validacion dice rechazada y comparada_con dice 2. Y en las métricas de su corrida se ve que su recall era más bajo que el de la versión 2.
 
 **Si terminas antes:** vuelve a correr `python ciclo_fraude.py`. ¿Cuántas versiones hay ahora, y cuál está en producción? ¿Es lo que esperabas?
 
-_(tu respuesta)_
+Ahora hay 6 versiones y sigue en producción la versión 2. Es lo esperado: los tres candidatos nuevos son iguales a los anteriores, y ninguno tiene un recall estrictamente mayor que 0.661, así que los tres quedan rechazados.
 
 ## Ejercicio 3: el registro de tu proyecto
 
 Usa tu proyecto en [`psets/proyecto/`](../../psets/README.md) y el servicio que construiste la sesión pasada. Esta vez no hay plantilla.
+
+Mi proyecto es Ecobici, con la muestra de un mes (agosto 2026). Lo hice en [proyecto/](./proyecto/), partiendo del servicio de la Semana 12. Los scripts nuevos están en proyecto/servicio y la sección Versionado y registro en [proyecto/despliegue.md](./proyecto/despliegue.md). Las 4 pruebas pasan y el contenedor responde con la versión 1.
 
 ### Entregable 1: el modelo, en el registro
 
@@ -119,11 +121,11 @@ Agrega la sección **Versionado y registro**: cómo se llama tu modelo en el reg
 
 **¿Con qué criterio decides que una versión nueva de tu modelo pasa a producción? ¿Quién lo decide en tu proyecto, y dónde queda registrada la decisión?**
 
-_(tu respuesta)_
+Pasa a producción si se equivoca menos que la versión actual con los mismos días de prueba, del 25 al 31 de agosto. En mi proyecto lo decido yo al correr promover.py. La decisión queda en el registro de MLflow: el alias produccion dice qué versión está activa, y cada versión guarda la corrida con su error.
 
 **Si tu servicio corre en un contenedor sin acceso al servidor de MLflow, ¿cómo sabe qué versión está sirviendo?**
 
-_(tu respuesta)_
+Porque al exportar el modelo también se guarda su número en servicio/modelo_version.txt, y ese archivo va dentro de la imagen junto con el modelo. El servicio lo lee al arrancar y lo devuelve en /salud y en cada predicción.
 
 ## Antes de la próxima sesión
 
@@ -131,4 +133,4 @@ _(tu respuesta)_
 
 Tu servicio responde en unos milisegundos, `/salud` dice que todo está bien, y cada tarifa dice qué versión la calculó. ¿Qué le pasa a un modelo que responde rápido pero cada vez peor? ¿Cómo te enterarías?
 
-_(tu respuesta)_
+Sigue respondiendo y nada falla, pero sus predicciones se alejan de lo real, por ejemplo porque cambiaron los precios o la forma de viajar. Solo me enteraría comparando lo que predijo con lo que pasó de verdad, como la tarifa que se cobró al final, y vigilando ese error con el tiempo.
