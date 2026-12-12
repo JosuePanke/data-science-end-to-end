@@ -22,11 +22,11 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué diferencia a una feature que tiene sentido de negocio de una que solo mejora una métrica?**
 
-_(tu respuesta)_
+Una feature con sentido de negocio sale de algo que se sabe del problema y se puede explicar, por ejemplo que los viajes al aeropuerto tienen tarifa fija. Una que solo mejora la métrica puede ser una casualidad de los datos de entrenamiento. Funciona en la prueba pero nadie sabe por qué, y puede dejar de funcionar cuando los datos cambian.
 
 **Elige uno de los ejemplos del artículo: ¿qué conocimiento del negocio traduce a una columna, y cómo?**
 
-_(tu respuesta)_
+Por ejemplo, que la demanda cambia según el momento del día. Ese conocimiento se traduce en una columna que marca si es hora pico, calculada a partir de la fecha y hora. El modelo no tiene que descubrir solo que a las 8 de la mañana hay más tráfico, se lo damos ya listo.
 
 ## Pregunta de apertura
 

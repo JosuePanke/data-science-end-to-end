@@ -16,11 +16,11 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué es la gobernanza de modelos, y qué componentes la forman?**
 
-_(tu respuesta)_
+Es el conjunto de reglas y procesos para controlar los modelos durante toda su vida, desde que se entrenan hasta que se apagan. La forman el registro de los modelos y sus versiones, la documentación, la validación antes de usarlos, el monitoreo en producción, el control de quién puede cambiarlos y la trazabilidad de cada decisión.
 
 **El artículo pide un inventario central de modelos. ¿Qué datos tendría que tener ese inventario sobre cada modelo, y para qué los necesita alguien que no lo entrenó?**
 
-_(tu respuesta)_
+Para qué sirve el modelo, quién es el responsable, con qué datos y en qué fecha se entrenó, qué métrica tuvo, qué versión está en producción y qué limitaciones tiene. Alguien que no lo entrenó los necesita para saber si puede confiar en él, a quién preguntar y cómo volver atrás si algo falla.
 
 ## Pregunta de apertura
 

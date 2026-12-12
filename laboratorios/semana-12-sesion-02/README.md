@@ -16,11 +16,11 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué pasos separan un modelo entrenado en un notebook de un modelo que otra aplicación puede usar?**
 
-_(tu respuesta)_
+Guardar el modelo entrenado en un archivo, escribir un servicio que lo cargue y reciba peticiones, definir qué datos recibe y qué responde, probarlo, y empaquetarlo en un contenedor para que corra igual en cualquier máquina.
 
 **¿Para qué usa el artículo un contenedor, si el servicio ya corre en la máquina de quien lo escribió?**
 
-_(tu respuesta)_
+Para que corra igual en cualquier lado. El contenedor lleva adentro las mismas versiones de Python y de las librerías, así no pasa que funcione en una máquina y falle en el servidor por una versión distinta.
 
 ## Pregunta de apertura
 

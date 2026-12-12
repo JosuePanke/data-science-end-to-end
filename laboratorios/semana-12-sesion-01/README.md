@@ -24,11 +24,11 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué distingue un sistema de predicción batch de uno online? Da un ejemplo de cada uno.**
 
-_(tu respuesta)_
+Un sistema por lotes calcula muchas predicciones juntas cada cierto tiempo y las guarda para usarlas después, por ejemplo las recomendaciones que se calculan cada noche. Uno en línea calcula cada predicción en el momento en que se pide, por ejemplo decidir si un pago con tarjeta es fraude mientras se cobra.
 
 **¿Qué limitación tiene el sistema batch que el online resuelve, y qué cuesta resolverla?**
 
-_(tu respuesta)_
+El sistema por lotes no puede responder a casos nuevos ni usar lo que acaba de pasar, solo a lo que ya calculó. El sistema en línea lo resuelve, pero cuesta mantener un servicio prendido todo el tiempo, que responda rápido y que tenga las features listas en el momento.
 
 ## Pregunta de apertura
 

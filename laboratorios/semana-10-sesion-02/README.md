@@ -20,11 +20,11 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿para qué tipo de datos y de problema conviene el aprendizaje automático clásico, y para cuál un LLM?**
 
-_(tu respuesta)_
+El aprendizaje automático clásico conviene con datos en tablas y un número o una clase que predecir, como la tarifa de un viaje o las salidas de una estación. Un LLM conviene con texto o lenguaje, como resumir, clasificar mensajes o responder preguntas, sobre todo cuando no hay muchos datos etiquetados para entrenar.
 
 **El artículo compara las dos opciones en datos, costo y explicabilidad. ¿Cuál de esas tres diferencias pesa más para tu proyecto?**
 
-_(tu respuesta)_
+El costo. Mi proyecto necesita unas 65 mil predicciones al día, una por estación cada 15 minutos. Un modelo clásico las hace casi gratis, y un LLM costaría cientos de dólares al mes por algo que no hace mejor.
 
 ## Pregunta de apertura
 

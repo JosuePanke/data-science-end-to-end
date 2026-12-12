@@ -50,14 +50,14 @@ Son seis etapas. En cada una completas los `TODO` del archivo que dice la tabla,
 python cargar.py
 ```
 
-- [ ] Corrí `cargar.py` sin resolver y leí el período provisional.
-- [ ] TODO 1: el período sale de `arrival_date`.
-- [ ] TODO 2: el resumen por período muestra reservas, tasa de cancelación y fechas.
-- [ ] `comprobar.py` dice `Etapa 1: OK`.
+- [x] Corrí `cargar.py` sin resolver y leí el período provisional.
+- [x] TODO 1: el período sale de `arrival_date`.
+- [x] TODO 2: el resumen por período muestra reservas, tasa de cancelación y fechas.
+- [x] `comprobar.py` dice `Etapa 1: OK`.
 
 **Respuesta 1 (TODO 1 y 2):** con el período provisional, ¿desde qué fecha empezaba la validación? Si el modelo se usa por primera vez en enero de 2017, ¿qué sabría al entrenar que ese día todavía no existe?
 
-_(tu respuesta)_
+Con el período provisional la validación empezaba el 1 de julio de 2015, porque tomaba una de cada cinco reservas al azar de todas las fechas. Así, el entrenamiento tenía reservas que llegan entre enero y abril de 2017. Si el modelo se usa por primera vez en enero de 2017, habría aprendido si cancelaron reservas que todavía no llegaban, o sea información del futuro. Con la división por fecha el entrenamiento llega hasta el 31 de diciembre de 2016, con 78 589 reservas, la validación tiene 18 442 y producción 22 177.
 
 ## Etapa 2: entrenar y elegir
 
@@ -67,19 +67,19 @@ _(tu respuesta)_
 python entrenar.py
 ```
 
-- [ ] TODO 3: `mejor_umbral` devuelve el umbral de menor costo.
-- [ ] TODO 4: cada corrida guarda sus métricas y el pipeline como artefacto `modelo`.
-- [ ] Corrí `entrenar.py` y leí el costo de los dos modelos.
-- [ ] TODO 5 (`hotel.py`): quité la columna que no se conoce al puntuar, y volví a correr `entrenar.py`.
-- [ ] `comprobar.py` dice `Etapa 2: OK`.
+- [x] TODO 3: `mejor_umbral` devuelve el umbral de menor costo.
+- [x] TODO 4: cada corrida guarda sus métricas y el pipeline como artefacto `modelo`.
+- [x] Corrí `entrenar.py` y leí el costo de los dos modelos.
+- [x] TODO 5 (`hotel.py`): quité la columna que no se conoce al puntuar, y volví a correr `entrenar.py`.
+- [x] `comprobar.py` dice `Etapa 2: OK`.
 
 **Respuesta 2 (antes del TODO 5):** costo 0 y recall 1.0 en los dos modelos. ¿Qué columna lo explica? ¿Qué día se conoce su valor?
 
-_(tu respuesta)_
+reservation_status, que dice si la reserva se canceló, si el huésped se fue o si no se presentó. Es casi la misma respuesta que se quiere predecir. Su valor se conoce el día en que la reserva se cancela o el día en que el huésped se va, mucho después del lunes en que se decide sobrevender.
 
 **Respuesta 3 (después del TODO 5):** ¿qué modelo gana, con qué umbral y qué costo? ¿Cuánto ahorra, en euros y en porcentaje, frente a no sobrevender nunca?
 
-_(tu respuesta)_
+Gana el bosque, con umbral 0.45 y un costo de 422 400 euros en validación. La línea base cuesta 444 600. No sobrevender nunca cuesta 673 600 euros, así que el bosque ahorra 251 200 euros, un 37 %.
 
 ## Etapa 3: registrar
 
@@ -89,14 +89,14 @@ _(tu respuesta)_
 python registrar.py
 ```
 
-- [ ] TODO 6: las corridas quedan ordenadas por `metrics.costo_validacion`.
-- [ ] TODO 7: la versión nueva tiene el alias `produccion`.
-- [ ] Vi la versión, su etiqueta `umbral` y su corrida en la pestaña **Models** de MLflow.
-- [ ] `comprobar.py` dice `Etapa 3: OK`.
+- [x] TODO 6: las corridas quedan ordenadas por `metrics.costo_validacion`.
+- [x] TODO 7: la versión nueva tiene el alias `produccion`.
+- [x] Vi la versión, su etiqueta `umbral` y su corrida en la pestaña **Models** de MLflow.
+- [x] `comprobar.py` dice `Etapa 3: OK`.
 
 **Respuesta 4:** en MLflow, el experimento tiene también las corridas con costo 0. ¿Por qué `registrar.py` no eligió una de ellas? Si alguien pregunta dentro de un mes con qué columnas se entrenó el modelo de `produccion`, ¿dónde lo ves?
 
-_(tu respuesta)_
+Porque registrar.py solo elige entre las corridas de la última ejecución de entrenar.py, y las de costo 0 eran de la ejecución anterior, la que todavía tenía reservation_status. Las columnas se ven en MLflow: la versión 1 de cancelaciones-hotel apunta a su corrida, y ahí el parámetro columnas tiene la lista completa con que se entrenó.
 
 ## Etapa 4: puntuar la semana
 
@@ -107,18 +107,18 @@ python puntuar_semana.py 2017-08-07
 pytest -v
 ```
 
-- [ ] TODO 8: la consulta trae las llegadas del lunes al domingo.
-- [ ] TODO 9: `puntuar` devuelve las cinco columnas del docstring.
-- [ ] TODO 10: `test_sobrevender_sigue_al_umbral` tiene sus `assert`, y `pytest -v` pasa.
-- [ ] `comprobar.py` dice `Etapa 4: OK`.
+- [x] TODO 8: la consulta trae las llegadas del lunes al domingo.
+- [x] TODO 9: `puntuar` devuelve las cinco columnas del docstring.
+- [x] TODO 10: `test_sobrevender_sigue_al_umbral` tiene sus `assert`, y `pytest -v` pasa.
+- [x] `comprobar.py` dice `Etapa 4: OK`.
 
 **Respuesta 5:** ¿cuántas llegadas tiene la semana del 7 de agosto y cuántas se sobrevenden? Esta decisión se toma en lote, el lunes. ¿Qué tendría que pasar en el hotel para que hiciera falta puntuar cada reserva en línea, al momento de hacerla?
 
-_(tu respuesta)_
+La semana del 7 de agosto tiene 1089 llegadas y se sobrevenden 260. Haría falta puntuar en línea si el hotel decidiera en el momento de cada reserva, por ejemplo para cambiar el precio o pedir un depósito a las reservas con mucha probabilidad de cancelar, o si hubiera muchas reservas que se hacen para el mismo día y no llegan al lote del lunes.
 
 **Respuesta 6 (TODO 10):** antes de escribir los `assert`, ¿qué decía `pytest` de `test_sobrevender_sigue_al_umbral`? ¿Por qué eso no prueba nada?
 
-_(tu respuesta)_
+Decía PASSED. No prueba nada porque una prueba sin assert pasa siempre, aunque puntuar devuelva cualquier cosa. Con los dos assert comprueba que con umbral 0.3 se sobrevenden las tres reservas y con 0.4 ninguna, y pytest dice 3 passed.
 
 ## Etapa 5: monitorear y decidir
 
@@ -128,22 +128,22 @@ _(tu respuesta)_
 python monitorear.py
 ```
 
-- [ ] TODO 11: `psi`, la misma función de la Semana 14, Sesión 1.
-- [ ] `con_decision`, sin `TODO`: sigue el docstring.
-- [ ] `reubicados_por_grupo`, sin `TODO`: sigue el docstring.
-- [ ] `comprobar.py` dice `Etapa 5: OK`.
+- [x] TODO 11: `psi`, la misma función de la Semana 14, Sesión 1.
+- [x] `con_decision`, sin `TODO`: sigue el docstring.
+- [x] `reubicados_por_grupo`, sin `TODO`: sigue el docstring.
+- [x] `comprobar.py` dice `Etapa 5: OK`.
 
 **Respuesta 7:** ¿qué meses dicen `ajustar`, y por cuál de las dos condiciones cada uno? ¿Algún mes dice `retirar`? ¿Qué significa eso en euros?
 
-_(tu respuesta)_
+Julio y agosto dicen ajustar. Julio cumple las dos condiciones: el PSI de lead_time es 0.308, más que 0.25, y el recall es 0.508, menos que 0.523, que es 0.85 veces el 0.6155 de validación. Agosto solo por el recall, que bajó a 0.471. Ningún mes dice retirar: en todos el modelo costó menos que no usarlo. De mayo a agosto costó 609 000 euros contra 900 200 sin modelo, 291 200 euros menos.
 
 **Respuesta 8:** el PSI compara cada mes contra todo el entrenamiento, que incluye eneros y febreros. ¿El PSI de julio mide deriva, o mide el verano? ¿Contra qué referencia compararías julio de 2017?
 
-_(tu respuesta)_
+Mide en buena parte el verano. En verano las reservas se hacen con más anticipación, así que lead_time sube aunque nada raro esté pasando. Compararía julio de 2017 con julio de 2016, el mismo mes del año anterior, para ver si de verdad cambió algo.
 
 **Respuesta 9:** ¿qué meses salen para revisar? De cada 100 huéspedes de Portugal que llegaron en julio, ¿a cuántos se reubicó? ¿Y del resto? `country` es una columna del modelo: ¿la dejarías? ¿Qué necesitas saber para decidirlo, y quién decide?
 
-_(tu respuesta)_
+Julio y agosto. En julio se reubicó a 16 de cada 100 huéspedes de Portugal que llegaron, contra 9 de cada 100 del resto. En agosto fueron 15 contra 7. No la dejaría sin revisarla: castiga a los huéspedes de un país solo por de dónde vienen. Para decidir necesito saber cuánto aumenta el costo si la quito y si las cancelaciones de Portugal se explican por otras columnas, como el canal o el depósito. Lo deciden el área de ingresos junto con la gerencia y quien vea los temas legales y de trato a los clientes.
 
 ## Etapa 6: comunicar
 
@@ -151,27 +151,27 @@ Con los números de `monitoreo.csv` y `reubicados.csv`, escribe lo que le diría
 
 **El título (la conclusión, en una oración):**
 
-_(tu respuesta)_
+El modelo ahorró 291 200 euros entre mayo y agosto, pero desde julio detecta menos cancelaciones y hay que reentrenarlo.
 
 **El número que la sostiene, en euros, con su supuesto:**
 
-_(tu respuesta)_
+De mayo a agosto los errores costaron 609 000 euros con el modelo, contra 900 200 si no se sobrevendía ninguna habitación, un 32 % menos. El supuesto es que reubicar a un huésped cuesta 200 euros y una habitación vacía 100.
 
 **La limitación que tienen que conocer:**
 
-_(tu respuesta)_
+En julio y agosto el modelo detectó menos de la mitad de las cancelaciones, y a los huéspedes de Portugal los reubica el doble que al resto. Si el costo real de reubicar es mayor que 200 euros, el ahorro es menor.
 
 **El pedido (qué decisión necesitas de ellos):**
 
-_(tu respuesta)_
+Que aprueben seguir usando el modelo mientras se reentrena con los datos del verano de 2017, y que decidan si el país del huésped puede seguir siendo parte de la decisión.
 
 ## Checklist final
 
-- [ ] `python comprobar.py` dice `OK` en las cinco etapas.
-- [ ] `pytest -v` pasa.
-- [ ] Las nueve respuestas y la Etapa 6 están escritas, con sus números.
-- [ ] Hiciste commit y push de `starter/` y de este README a tu fork (`hotel.duckdb` y el registro de MLflow no se suben).
+- [x] `python comprobar.py` dice `OK` en las cinco etapas.
+- [x] `pytest -v` pasa.
+- [x] Las nueve respuestas y la Etapa 6 están escritas, con sus números.
+- [x] Hiciste commit y push de `starter/` y de este README a tu fork (`hotel.duckdb` y el registro de MLflow no se suben).
 
 **Si terminas antes:** agrega `assigned_room_type` a `CATEGORICAS`, vuelve a correr `entrenar.py` y compara el costo. ¿Cuándo se conoce el tipo de habitación asignada? ¿La usarías para puntuar la semana?
 
-_(tu respuesta)_
+Con assigned_room_type el bosque cuesta 419 900 euros, apenas 2500 menos que sin ella. El tipo de habitación asignada se conoce cuando el huésped llega y se le da la habitación. No la usaría, porque el lunes, al puntuar la semana, todavía no existe.

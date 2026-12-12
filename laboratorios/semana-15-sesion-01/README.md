@@ -16,17 +16,17 @@ A partir de la lectura previa:
 
 **¿En qué fases divide el artículo la vida de un modelo? ¿Qué dice sobre cuándo hay que retirarlo y qué hay que hacer al retirarlo?**
 
-_(tu respuesta)_
+La vida de un modelo va desde el diseño y el desarrollo, pasando por la validación y el despliegue, hasta el monitoreo y el retiro. Hay que retirarlo cuando deja de servir, porque quedó obsoleto, porque hay uno mejor o porque ya no cumple una norma. Al retirarlo hay que avisar a quienes lo usan, tener algo que lo reemplace, guardar su registro y su documentación, y apagarlo de forma ordenada.
 
 **El artículo dice que un modelo se retira cuando queda obsoleto o deja de cumplir una norma. ¿Alcanza eso para decidir, un lunes cualquiera, si el modelo de tu proyecto se apaga?**
 
-_(tu respuesta)_
+No. Decir que está obsoleto es muy general. Para decidirlo un lunes hace falta un criterio con números: qué métrica, qué umbral, cuántos días seguidos y quién decide. Por ejemplo, apagarlo si se equivoca más que la regla de la última hora durante 3 días seguidos.
 
 ## Pregunta de apertura
 
 La sesión pasada te pregunté bajo qué condición apagarías el modelo de tu proyecto, y quién tendría que enterarse. Escribe tu respuesta de entonces, o la de hoy si cambió.
 
-_(tu respuesta)_
+Lo apagaría si durante varios días seguidos se equivoca más que la regla de la última hora, porque ahí ya no aporta nada, y volvería a usar la regla mientras se reentrena. Hoy le pongo número: 3 días seguidos con un error de 2.16 bicis por hora o más. Se tendría que enterar el equipo de rebalanceo y quien aprobó usar el modelo.
 
 ## Ejercicio 1: el criterio de la tarifa, en código
 
@@ -38,15 +38,15 @@ python criterio_retirada.py
 
 **Respuesta 1 (TODO 1 y 2):** el 47% de los pasajeros pagó más de 20% sobre lo estimado en la semana del 16 de noviembre. ¿Apagarías el modelo esa misma semana, o esperarías a la siguiente? ¿Qué pierdes en cada caso?
 
-_(tu respuesta)_
+Esperaría a la siguiente, como dice el criterio. Si lo apago esa misma semana, puedo estar reaccionando a una semana rara y pierdo un modelo que funcionaba. Si espero, pierdo otra semana en que casi la mitad de los pasajeros paga de más y reclama. El script se corre con python criterio_retirada.py desde starter/ejercicio1.
 
 **Respuesta 2 (TODO 3):** antes del aumento del 16 de noviembre, el modelo parecía funcionar: solo 4.4% de los pasajeros pagaba más de 20% sobre lo estimado. ¿Crees que eso vale igual para todas las zonas de origen? ¿Cuál esperas que esté peor, y por qué?
 
-_(tu respuesta)_
+No, el promedio esconde diferencias entre zonas. Esperaba que estuviera peor una zona con pocos viajes en entrenamiento, donde el modelo aprendió menos. Salió Harlem: antes del 16 de noviembre el 10.3 % de sus pasajeros pagaba más de 20 % sobre lo estimado, más del doble del 4.4 % del total, con 39 viajes.
 
 **Respuesta 3 (TODO 4):** la tabla final dice `ajustar` en la semana del 16 y `retirar` en la del 23. ¿Qué tiene que pasar el día que el script dice `retirar`? ¿Qué ve el pasajero en la app a partir de ese momento?
 
-_(tu respuesta)_
+Tiene que dejar de usarse el modelo y activarse el reemplazo, por ejemplo una tarifa calculada con la fórmula del taxímetro, mientras se reentrena con los viajes nuevos. Hay que avisar al equipo y registrar la decisión. El pasajero ve una tarifa estimada calculada con esa fórmula, o un rango en vez de un número exacto.
 
 ## Durante el ConcepTest
 
@@ -68,23 +68,25 @@ Solo o en pareja. Carpeta: [`starter/ejercicio2/`](./starter/ejercicio2/). Los p
 
 **Respuesta 1:** ¿qué decisión te dio la semana del 23 de noviembre? ¿Por qué el script no la juzga todavía, si su recall ya está calculado?
 
-_(tu respuesta)_
+Me dio esperar. Su recall ya se puede calcular, pero no es el definitivo, porque los fraudes de esa semana pueden confirmarse hasta 21 días después y todavía faltan algunos. Si se juzgara hoy, se decidiría con datos incompletos. Las cinco comprobaciones dicen OK.
 
 **Respuesta 2:** ¿qué origen de tarjeta te salió para revisar? Ponlo en la unidad de quien paga: de cada 100 compras legítimas de ese grupo, ¿a cuántas el sistema las manda a revisión? ¿Y en el total?
 
-_(tu respuesta)_
+Las tarjetas extranjeras. De cada 100 compras legítimas con tarjeta extranjera, el sistema manda casi 10 a revisión. En el total son unas 3 o 4 de cada 100.
 
 **Respuesta 3:** ese grupo aparece en las semanas en que el modelo funcionaba bien: el recall era 0.77 y 0.74. ¿Ajustar, retirar o seguir igual? ¿Quién tendría que decidirlo, y qué necesita saber?
 
-_(tu respuesta)_
+Ajustar. El modelo detecta bien el fraude en general, así que no hay que retirarlo, pero molesta casi tres veces más a los clientes con tarjeta extranjera, y eso puede espantar a turistas. Lo tendría que decidir quien está a cargo del fraude junto con atención al cliente. Necesitan saber cuántos clientes extranjeros reclaman, cuánto cuesta cada revisión y cuánto fraude real viene de esas tarjetas.
 
 **Si terminas antes:** cambia `HOY` a `"2026-12-21"` y corre de nuevo. ¿Qué cambia en la semana del 23, y por qué una semana de espera cambió la decisión?
 
-_(tu respuesta)_
+La semana del 23 pasa de esperar a retirar. Con una semana más ya se confirmaron todos sus fraudes, eran 82 y no 66, y su costo sube a 2056 dólares. Junto con la semana del 16 son dos semanas seguidas que cuestan más del doble de una normal, y eso cumple la condición de retiro.
 
 ## Ejercicio 3: el criterio de retirada de tu proyecto
 
 Usa tu proyecto en [`psets/proyecto/`](../../psets/README.md). Esta vez no hay plantilla.
+
+Mi proyecto es Ecobici, con la muestra de un mes (agosto 2026). El criterio está en [proyecto/criterio_retirada.md](./proyecto/criterio_retirada.md).
 
 ### Entregable: `docs/criterio_retirada.md`
 
@@ -97,11 +99,11 @@ Usa tu proyecto en [`psets/proyecto/`](../../psets/README.md). Esta vez no hay p
 
 **¿Qué condición de tu criterio se hubiera cumplido ya, con los datos de tu monitoreo de las Semanas 13 y 14?**
 
-_(tu respuesta)_
+Ninguna. En la última semana de agosto el error diario estuvo entre 1.16 y 1.78, por debajo del 2.01 para ajustar. El día más cercano fue el lunes 31, con 1.78. El PSI de las ventanas normales llegó como máximo a 0.0393, por debajo de 0.05, y no hubo errores de servidor.
 
 **¿En qué grupo de tus datos el error del modelo perjudica más, y por qué ese y no otro?**
 
-_(tu respuesta)_
+En las estaciones grandes. Ahí el modelo se queda corto en 3 bicis o más en el 12.9 % de las franjas, contra el 10 % del total, y son las estaciones que más gente usa, así que cada error deja a más personas sin bici. Las chicas tienen menos error, 8.8 %, y menos usuarios.
 
 ## Antes de la próxima sesión
 

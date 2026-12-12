@@ -24,11 +24,11 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué es la fuga de información, y por qué un modelo con fuga puede verse excelente en la evaluación y fallar en producción?**
 
-_(tu respuesta)_
+Es cuando el modelo usa al entrenar información que no va a tener cuando se use de verdad, ya sea del futuro o del conjunto de prueba. En la evaluación se ve excelente porque esa información le da la respuesta casi hecha. En producción esa información no existe, así que el modelo se equivoca mucho más.
 
 **El artículo describe varias formas en que se produce una fuga. ¿Cuál de ellas viste la sesión pasada con la duración del viaje?**
 
-_(tu respuesta)_
+Usar una variable que solo se conoce después de lo que se quiere predecir. La duración se sabe cuando el viaje termina, y la tarifa se tiene que estimar al pedir el taxi, antes de que empiece.
 
 ## Pregunta de apertura
 

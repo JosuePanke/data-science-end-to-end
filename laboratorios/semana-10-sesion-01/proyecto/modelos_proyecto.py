@@ -26,12 +26,9 @@ datos = pd.read_csv("../../semana-08-sesion-02/plantilla-eda/datos/obt_muestra.c
 OBJETIVO = "y_salidas_prox_60m"
 datos = datos.dropna(subset=[OBJETIVO]).copy()
 
-# Las 2 features de la Semana 9, Sesion 1.
 datos["es_pico_laboral"] = (datos["es_hora_pico"] & datos["es_dia_laboral"]).astype(int)
 datos["salidas_historicas"] = datos[["salidas_mismo_momento_ayer", "salidas_mismo_momento_semana_pasada"]].mean(axis=1)
 
-# Fuera quedan las otras columnas y_* (y_salidas_prox_30m es parte del
-# objetivo), las llaves y las columnas de inventario, que estan vacias.
 NUMERICAS = [
     "hora", "salidas", "llegadas", "salidas_lag_15m", "salidas_ultima_hora",
     "llegadas_ultima_hora", "salidas_mismo_momento_ayer",
@@ -103,14 +100,11 @@ def evaluar_regla(nombre, columna):
 
 def main():
 
-    # Linea base: la proxima hora tendra las mismas salidas que la ultima hora.
     evaluar_regla("linea base ultima hora", "salidas_ultima_hora")
 
-    # Modelo lineal, regularizado con Ridge.
     ridge = Ridge(alpha=10.0)
     evaluar("ridge", ridge)
 
-    # Ensamblaje por boosting.
     boosting = GradientBoostingRegressor(random_state=42)
     evaluar("gradient boosting", boosting)
 

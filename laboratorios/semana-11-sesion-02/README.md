@@ -16,11 +16,11 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué es la paradoja de la exactitud (accuracy paradox)? ¿Qué métricas recomienda en su lugar?**
 
-_(tu respuesta)_
+Es cuando un modelo tiene una exactitud alta pero no sirve, porque una de las clases es muy poco frecuente. Como en el fraude: si casi todos los pagos son legítimos, un modelo que nunca detecta fraude acierta el 95 % de las veces. En su lugar se recomienda mirar el recall, la precisión o el F1, que muestran cómo le va con la clase que importa.
 
 **El artículo cita la ley de Goodhart: "cuando una medida se convierte en objetivo, deja de ser una buena medida". ¿Qué ejemplo da, y qué tiene que ver con elegir un modelo por una sola métrica?**
 
-_(tu respuesta)_
+Un ejemplo típico es pagar por cada informe entregado: la gente entrega más informes, pero peores. Al elegir un modelo pasa lo mismo, si se busca solo bajar una métrica se puede terminar con un modelo que la mejora pero falla en lo que de verdad importa, como acertar en los casos caros.
 
 ## Pregunta de apertura
 
@@ -126,11 +126,11 @@ Sí. Al azar la red gana con claridad: 1.5635 contra 1.5966 del gradient boostin
 
 **¿La diferencia entre tu modelo final y el segundo es mayor que la variación entre pliegues? ¿Sigues eligiendo el mismo?**
 
-No. Con el esquema temporal la diferencia es de 0.015 bicis por hora, y la variación entre pliegues es de 0.05 a 0.06, más de tres veces mayor. En algunos pliegues gana uno y en otros el otro. Con esto cambiaría al gradient boosting: se equivoca prácticamente lo mismo, tiene un costo un poco menor, entrena unas 8 veces más rápido y se puede explicar.
+No. Con el esquema temporal la diferencia es de 0.015 bicis por hora, y la variación entre pliegues es de 0.05 a 0.06, más de tres veces mayor. En algunos pliegues gana uno y en otros el otro. Sigo eligiendo la red neuronal, porque tiene el error promedio más bajo en los dos esquemas, aunque la ventaja es pequeña. El gradient boosting queda como respaldo, porque entrena unas 7 veces más rápido y se puede explicar.
 
 **¿Qué métrica del negocio elegiste, y qué dice que no decía la anterior?**
 
-El error más caro es quedarse corto. Si el modelo predice menos salidas de las que hay, no se llevan bicis a tiempo, la estación se vacía y se pierden viajes. Si predice de más, solo sobra alguna bici. Por eso cada bici que falta cuesta el doble que cada bici que sobra, y calculé ese costo promedio por franja. Con el esquema temporal el gradient boosting tiene un costo de 2.4114 y la red de 2.4139. El MAE decía que la red era un poco mejor, pero el costo muestra que el gradient boosting se queda corto menos veces y que los dos están empatados en lo que de verdad le cuesta al sistema.
+El error más caro es quedarse corto. Si el modelo predice menos salidas de las que hay, no se llevan bicis a tiempo, la estación se vacía y se pierden viajes. Si predice de más, solo sobra alguna bici. Por eso cada bici que falta cuesta el doble que cada bici que sobra, y calculé ese costo promedio por franja. Con el esquema temporal el gradient boosting tiene un costo de 2.4114 y la red de 2.4139. El MAE dice que la red es un poco mejor, y el costo muestra que en lo que de verdad le cuesta al sistema los dos están prácticamente empatados, porque el gradient boosting se queda corto un poco menos veces.
 
 ## Antes de la próxima sesión
 

@@ -80,15 +80,15 @@ Se corre con `docker compose run --rm --build ejercicio2` (las figuras quedan en
 
 **Hallazgo 1: qué muestra el gráfico de distancia contra tarifa, además de la tendencia general.**
 
-La tendencia es lineal (correlación 0.96), pero hay dos grupos que no la siguen. El primero es una línea horizontal en 70 USD: **300 viajes** con tarifa fija de 70, todos con origen o destino en JFK Airport y distancias de 0 a 45 km. Es la tarifa plana del aeropuerto, no un error. El segundo son **25 viajes con distancia 0** y tarifas de 7 a 70 USD (duración media de 27 min), probablemente fallos del GPS o del taxímetro. Esos 300 viajes de JFK son casi todos los atípicos que el IQR marcó en el Ejercicio 1, así que no hay que quitarlos: el modelo necesita una variable que diga si el viaje es de JFK.
+La tendencia es lineal (correlación 0.96), pero hay dos grupos que no la siguen. El primero es una línea horizontal en 70 USD: 300 viajes con tarifa fija de 70, todos con origen o destino en JFK Airport y distancias de 0 a 45 km. Es la tarifa plana del aeropuerto, no un error. El segundo son 25 viajes con distancia 0 y tarifas de 7 a 70 USD (duración media de 27 min), probablemente fallos del GPS o del taxímetro. Esos 300 viajes de JFK son casi todos los atípicos que el IQR marcó en el Ejercicio 1, así que no hay que quitarlos: el modelo necesita una variable que diga si el viaje es de JFK.
 
 **Hallazgo 2: qué pasa con la propina según el método de pago, y si crees que describe a los pasajeros o al sistema que registra los datos.**
 
-En efectivo la propina promedio es 0.00 y los **888 de 888** viajes tienen propina 0. Con tarjeta el promedio es 4.73 y ningún viaje (0 de 2027) tiene propina 0. Esto describe al sistema, no a los pasajeros: la propina en efectivo no se registra. Si se modela la propina, `propina = 0` en efectivo significa "dato faltante", no "no dejó propina".
+En efectivo la propina promedio es 0.00 y los 888 de 888 viajes tienen propina 0. Con tarjeta el promedio es 4.73 y ningún viaje (0 de 2027) tiene propina 0. Esto describe al sistema, no a los pasajeros: la propina en efectivo no se registra. Si se modela la propina, `propina = 0` en efectivo significa "dato faltante", no "no dejó propina".
 
 **Hallazgo 3: la duración tiene una correlación con la tarifa tan alta como la distancia. Si el modelo tiene que estimar la tarifa en el momento en que alguien pide el taxi, ¿puede usar la duración?**
 
-No. La correlación de la duración con la tarifa es 0.956, casi igual a la de la distancia (0.960), pero la duración solo se conoce cuando el viaje termina. Usarla sería fuga de información: el modelo daría buenos resultados en el entrenamiento y fallaría en producción. Lo mismo vale para la propina (0.633). Las variables válidas son las que se conocen al pedir el taxi: distancia estimada, zonas, hora y pasajeros (aunque pasajeros casi no correlaciona, -0.051, y tiene **119 vacíos y 19 en 0**).
+No. La correlación de la duración con la tarifa es 0.956, casi igual a la de la distancia (0.960), pero la duración solo se conoce cuando el viaje termina. Usarla sería fuga de información: el modelo daría buenos resultados en el entrenamiento y fallaría en producción. Lo mismo vale para la propina (0.633). Las variables válidas son las que se conocen al pedir el taxi: distancia estimada, zonas, hora y pasajeros (aunque pasajeros casi no correlaciona, menos 0.051, y tiene 119 vacíos y 19 en 0).
 
 ## Ejercicio 3: explora el dataset de tu proyecto
 
@@ -105,17 +105,17 @@ docker compose run --rm ejercicio3             # figuras en data-contenedor/ejer
 
 Reemplaza la ruta del archivo y el nombre de la columna que tu modelo va a predecir. Corre los pasos 1 a 3.
 
-La OBT se reconstruyó con un solo mes, agosto 2026. Son 1 473 683 viajes que quedan en 2 008 800 filas de estación × día × franja para 678 estaciones. La muestra tiene **200 000 filas y 48 columnas**.
+La OBT se reconstruyó con un solo mes, agosto 2026. Son 1 473 683 viajes que quedan en 2 008 800 filas de estación × día × franja para 678 estaciones. La muestra tiene 200 000 filas y 48 columnas.
 
-**Faltantes:** las 9 columnas de disponibilidad GBFS (`bicis_promedio`, `pct_tiempo_vacia`, `n_snapshots` y las demás) están vacías en el **100 %** de las filas. `salidas_mismo_momento_semana_pasada` falta en 45 183 filas (22.6 %), `salidas_mismo_momento_ayer` en 6 427, los rezagos de 15 min y de la última hora en 52, y el objetivo en 71.
+Faltantes: las 9 columnas de disponibilidad GBFS (`bicis_promedio`, `pct_tiempo_vacia`, `n_snapshots` y las demás) están vacías en el 100 % de las filas. `salidas_mismo_momento_semana_pasada` falta en 45 183 filas (22.6 %), `salidas_mismo_momento_ayer` en 6 427, los rezagos de 15 min y de la última hora en 52, y el objetivo en 71.
 
-**Objetivo `y_salidas_prox_60m`:** Q1 = 0, Q3 = 4, IQR = 4 y límite superior = 10. **El IQR marca 10 569 atípicos (5.3 %)**. La distribución tiene una cola larga a la derecha y un máximo de 168 salidas en una hora (`figuras/distribucion_objetivo.png`).
+Objetivo `y_salidas_prox_60m`: Q1 = 0, Q3 = 4, IQR = 4 y límite superior = 10. El IQR marca 10 569 atípicos (5.3 %). La distribución tiene una cola larga a la derecha y un máximo de 168 salidas en una hora (`figuras/distribucion_objetivo.png`).
 
 ### Paso 2: relaciones (10 minutos)
 
 Completa los pasos 4 y 5: la relación entre tu objetivo y la variable que esperas que más influya, y las consultas que confirman lo que encuentres.
 
-Hice dos cosas. La primera es una dispersión de `salidas_ultima_hora` contra el objetivo (`ultima_hora_vs_objetivo.png`): la relación es positiva pero muy dispersa (correlación 0.637), con una nube densa entre 0 y 25. La segunda es el promedio del objetivo por hora, separando días laborales de fines de semana (`objetivo_por_hora.png`). Los días laborales tienen **dos picos**, a las 7 h (6.37 salidas) y a las 17 h (6.49), que corresponden a ir y volver del trabajo. Los fines de semana tienen **un solo pico** a las 11 h (4.96). De 1 a 3 h el promedio es 0. La hora sola casi no correlaciona con el objetivo (0.161) porque la relación no es lineal: depende del tipo de día.
+Hice dos cosas. La primera es una dispersión de `salidas_ultima_hora` contra el objetivo (`ultima_hora_vs_objetivo.png`): la relación es positiva pero muy dispersa (correlación 0.637), con una nube densa entre 0 y 25. La segunda es el promedio del objetivo por hora, separando días laborales de fines de semana (`objetivo_por_hora.png`). Los días laborales tienen dos picos, a las 7 h (6.37 salidas) y a las 17 h (6.49), que corresponden a ir y volver del trabajo. Los fines de semana tienen un solo pico a las 11 h (4.96). De 1 a 3 h el promedio es 0. La hora sola casi no correlaciona con el objetivo (0.161) porque la relación no es lineal: depende del tipo de día.
 
 Las correlaciones con el objetivo que confirman lo anterior son `salidas_ultima_hora` 0.637, `salidas` 0.578, `salidas_lag_15m` 0.546, `salidas_mismo_momento_semana_pasada` 0.536 y `salidas_mismo_momento_ayer` 0.440.
 
@@ -125,15 +125,15 @@ Para cada hallazgo, escribe qué encontraste, el número o el gráfico que lo co
 
 **Hallazgo 1:**
 
-**Las 9 columnas de disponibilidad GBFS están vacías en el 100 % de las filas** (`n_snapshots` no nulo en 0 de 200 000). El feed GBFS no tiene histórico: solo existe desde que el colector empezó a correr (octubre 2026), y los viajes cargados son de agosto. **Qué cambia:** esas columnas no se pueden usar para entrenar, y tampoco puedo medir el problema de censura, es decir, que `salidas = 0` en una estación vacía signifique "no había bicis" y no "no hubo demanda". Para usarlas hay que entrenar con meses en los que el colector ya estuviera corriendo.
+Las 9 columnas de disponibilidad GBFS están vacías en el 100 % de las filas (`n_snapshots` no nulo en 0 de 200 000). El feed GBFS no tiene histórico: solo existe desde que el colector empezó a correr (octubre 2026), y los viajes cargados son de agosto. Qué cambia: esas columnas no se pueden usar para entrenar, y tampoco puedo medir el problema de censura, es decir, que `salidas = 0` en una estación vacía signifique "no había bicis" y no "no hubo demanda". Para usarlas hay que entrenar con meses en los que el colector ya estuviera corriendo.
 
 **Hallazgo 2:**
 
-**El objetivo es un conteo con muchos ceros y una cola larga.** El 36.3 % de las franjas tiene `y_salidas_prox_60m = 0` (72 554 de 199 929), la mediana es baja y el IQR marca 10 569 atípicos (más de 10 salidas). Esos atípicos no son errores: se concentran en estaciones muy activas en hora pico (por ejemplo, la estación `028` tiene 17 a 28 salidas por hora). **Qué cambia:** no quito los atípicos, porque son justo los casos que el rebalanceo necesita anticipar. Uso un modelo de conteo (regresión Poisson o un GBM con pérdida Poisson) o transformo con `log1p`, y agrego la interacción `hora × es_dia_laboral`, porque el patrón de picos cambia según el tipo de día.
+El objetivo es un conteo con muchos ceros y una cola larga. El 36.3 % de las franjas tiene `y_salidas_prox_60m = 0` (72 554 de 199 929), la mediana es baja y el IQR marca 10 569 atípicos (más de 10 salidas). Esos atípicos no son errores: se concentran en estaciones muy activas en hora pico (por ejemplo, la estación `028` tiene 17 a 28 salidas por hora). Qué cambia: no quito los atípicos, porque son justo los casos que el rebalanceo necesita anticipar. Uso un modelo pensado para conteos o transformo el objetivo para achicar la cola, y agrego una variable que junte la hora con el tipo de día, porque el patrón de picos cambia entre días laborales y fines de semana.
 
 **Hallazgo 3:**
 
-**Hay columnas del futuro dentro de la OBT y rezagos vacíos al inicio del periodo.** `y_salidas_prox_30m` (correlación 0.894), `y_llegadas_prox_60m` (0.658), `y_llegadas_prox_30m` y `y_flujo_neto_prox_60m` se calculan con lo que pasa *después* de la franja. Si entran como variables, el modelo hace trampa (fuga de información, igual que la duración en el caso de los taxis). Además, `salidas_mismo_momento_semana_pasada` está vacía en el 22.6 % de las filas (la primera semana de agosto no tiene semana anterior) y el objetivo falta en 71 filas (el final del mes). **Qué cambia:** excluyo todas las columnas `y_*` menos el objetivo, y también `construido_en`. Quito las 71 filas sin objetivo y cargo al menos un mes previo para que los rezagos semanales no dejen fuera la primera semana.
+Hay columnas del futuro dentro de la OBT y rezagos vacíos al inicio del periodo. `y_salidas_prox_30m` (correlación 0.894), `y_llegadas_prox_60m` (0.658), `y_llegadas_prox_30m` y `y_flujo_neto_prox_60m` se calculan con lo que pasa después de la franja. Si entran como variables, el modelo hace trampa (fuga de información, igual que la duración en el caso de los taxis). Además, `salidas_mismo_momento_semana_pasada` está vacía en el 22.6 % de las filas (la primera semana de agosto no tiene semana anterior) y el objetivo falta en 71 filas (el final del mes). Qué cambia: excluyo todas las columnas `y_*` menos el objetivo, y también `construido_en`. Quito las 71 filas sin objetivo y cargo al menos un mes previo para que los rezagos semanales no dejen fuera la primera semana.
 
 ## Antes de la próxima sesión
 

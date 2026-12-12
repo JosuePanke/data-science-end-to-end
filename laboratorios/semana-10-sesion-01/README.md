@@ -18,11 +18,11 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué es un ensamblaje, y en qué se diferencian bagging y boosting en la forma de combinar sus modelos?**
 
-_(tu respuesta)_
+Un ensamblaje junta las predicciones de muchos modelos para dar una sola. En bagging cada modelo se entrena por separado con una muestra distinta de los datos, y al final se promedian, como en el bosque aleatorio. En boosting los modelos se entrenan uno después de otro, y cada uno trata de corregir los errores del anterior, como en el gradient boosting.
 
 **¿Por qué un promedio de muchos árboles puede equivocarse menos que el mejor de esos árboles por separado?**
 
-_(tu respuesta)_
+Porque cada árbol se equivoca de una forma distinta. Al promediarlos, los errores hacia arriba y hacia abajo se compensan y queda lo que todos tienen en común. Un solo árbol, aunque sea el mejor, carga con todos sus errores.
 
 ## Pregunta de apertura
 

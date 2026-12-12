@@ -8,7 +8,7 @@ La predicción dice cuántas bicis van a salir de cada estación en la próxima 
 
 ## Cuántos casos hay
 
-Son 675 estaciones y cada día tiene 96 franjas de 15 minutos. Eso da unas 65 mil predicciones al día. Las estaciones se conocen de antemano. Lo que no se conoce de antemano es lo que pasó en la última hora. Por eso no se puede calcular todo una vez por noche y hay que repetir el lote cada 15 minutos.
+Son 678 estaciones y cada día tiene 96 franjas de 15 minutos. Eso da unas 65 mil predicciones al día. Las estaciones se conocen de antemano. Lo que no se conoce de antemano es lo que pasó en la última hora. Por eso no se puede calcular todo una vez por noche y hay que repetir el lote cada 15 minutos.
 
 ## Qué datos necesitan las features
 
@@ -16,7 +16,7 @@ Las features usan las salidas y llegadas de los últimos 15 minutos y de la últ
 
 ## Qué se pierde con el servicio en línea
 
-Con un servicio en línea la predicción estaría lista en el momento. Pero nadie la pide en el momento y habría que mantener un servicio prendido todo el día para 675 estaciones que de todas formas se predicen juntas. Con el lote se pierde reaccionar a un cambio que pase entre una corrida y la siguiente. Ese retraso es como mucho de 15 minutos y es menor que lo que tarda el camión.
+Con un servicio en línea la predicción estaría lista en el momento. Pero nadie la pide en el momento y habría que mantener un servicio prendido todo el día para 678 estaciones que de todas formas se predicen juntas. Con el lote se pierde reaccionar a un cambio que pase entre una corrida y la siguiente. Ese retraso es como mucho de 15 minutos y es menor que lo que tarda el camión.
 
 ## Versionado y registro
 

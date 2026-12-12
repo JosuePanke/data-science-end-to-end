@@ -16,19 +16,19 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué hay que saber de la audiencia antes de preparar la presentación? ¿Qué recomienda hacer con la jerga técnica?**
 
-_(tu respuesta)_
+Hay que saber quiénes son, qué saben del tema, qué decisión tienen que tomar y qué les importa, como el dinero, el tiempo o el riesgo. Recomienda evitar la jerga técnica, o explicarla con palabras simples, y hablar de resultados en la unidad que entiende quien escucha.
 
 **¿Qué lugar le da el artículo a las limitaciones y a la incertidumbre de los resultados?**
 
-_(tu respuesta)_
+Dice que hay que mostrarlas con claridad y no esconderlas. Explicar qué no hace el modelo y cuánto puede equivocarse ayuda a que la audiencia confíe en los resultados y tome decisiones sabiendo el riesgo.
 
 ## Pregunta de apertura
 
 ¿Qué cambia entre explicarle tu proyecto a otro científico de datos y a quien paga la factura? Escribe la primera oración que le dirías a cada uno.
 
-_(la primera oración para un científico de datos)_
+Para un científico de datos: "La red neuronal predice las salidas de la próxima hora con un error de 1.61 bicis, 25 % menos que la regla de la última hora, y vigilo la deriva con el PSI".
 
-_(la primera oración para quien paga)_
+Para quien paga: "Podemos saber con una hora de anticipación qué estaciones van a necesitar bicis, con muchos menos viajes inútiles del camión".
 
 ## Ejercicio 1: noviembre, para dos audiencias
 
@@ -40,25 +40,41 @@ python graficos_tarifa.py
 
 **Respuesta 1 (TODO 1):** el MAE pasó de 1.18 a 4.29. Antes de calcularlo: ¿qué número de la tabla le dirías a la gerente de operaciones, que nunca oyó hablar del MAE?
 
-_(tu respuesta)_
+Que desde el 16 de noviembre casi la mitad de los pasajeros, el 47 %, paga más de un 20 % sobre la tarifa que le mostramos, cuando antes era el 3 %. También que en promedio pagan 4.23 dólares más de lo estimado. El script se corre con python graficos_tarifa.py desde starter/ejercicio1.
 
 **Respuesta 2 (TODO 2 y 3):** los dos gráficos usan los mismos viajes. Haz una lista de todo lo que cambia entre uno y otro: la métrica, el título, la cantidad de series, los colores.
 
-_(tu respuesta)_
+La métrica pasa del MAE en dólares al porcentaje de pasajeros que pagan más de un 20 % sobre lo estimado. El título técnico dice qué se mide, y el ejecutivo dice la conclusión. El técnico tiene dos series, taxímetro y tarifa fija, más la línea punteada del MAE de prueba, y el ejecutivo una sola serie. El técnico usa los colores de siempre para separar las series, y el ejecutivo usa gris para las semanas normales y rojo para las dos últimas, con el valor escrito sobre cada barra.
 
 **Respuesta 3:** escribe las dos diapositivas. Cada una tiene un título que es una oración completa, el gráfico y como máximo cuatro líneas.
 
 **Diapositiva técnica** (para el equipo de datos):
 
-_(título)_
+**Desde el 16 de noviembre el MAE de la tarifa es 3.7 veces el de prueba**
 
-_(hasta cuatro líneas: qué se midió, cómo, qué se concluye, qué limitación tiene)_
+![Gráfico técnico](./starter/ejercicio1/grafico_tecnico.png)
+
+Se comparó la tarifa estimada por la versión 1 con la cobrada en los 1156 viajes de noviembre.
+
+El MAE pasó de 1.18 y 1.34 en las dos primeras semanas a 4.29 y 4.30 en las dos últimas.
+
+El error sube solo en los viajes de taxímetro, los de tarifa fija siguen igual, así que es deriva conceptual.
+
+Limitación: solo hay dos semanas después del cambio y no sabemos su causa exacta.
 
 **Diapositiva ejecutiva** (para la gerente de operaciones):
 
-_(título)_
+**Desde el 16 de noviembre casi la mitad de los pasajeros paga más de lo que le mostramos**
 
-_(hasta cuatro líneas: qué pasó, qué cuesta, qué recomiendan, qué necesitan de ella)_
+![Gráfico ejecutivo](./starter/ejercicio1/grafico_ejecutivo.png)
+
+Antes pasaba en 3 de cada 100 viajes y ahora en 47.
+
+Cada pasajero paga en promedio 4.23 dólares más de lo estimado, y eso genera reclamos.
+
+Recomendamos reentrenar el modelo con los viajes de noviembre.
+
+Necesitamos que nos confirme si cambió la tarifa del taxímetro y desde qué fecha.
 
 ## Durante el ConcepTest
 
@@ -80,19 +96,21 @@ Solo o en pareja. Carpeta: [`starter/ejercicio2/`](./starter/ejercicio2/). El re
 
 **Respuesta 1:** ¿qué oración te dio el paso 4? ¿Qué le falta para que la gerente pueda decidir algo?
 
-_(tu respuesta)_
+Me dio: "La semana del 2026-11-16, el fraude que no detectamos y las revisiones costaron 2359 dolares, 2.7 veces una semana normal". Le falta decir qué recomendamos hacer, qué necesitamos de ella y cuánto se pierde si no se hace nada. Las cinco comprobaciones dicen OK.
 
 **Respuesta 2:** escribe el mensaje ejecutivo completo, en cinco oraciones como máximo: qué pasó, cuánto cuesta, qué recomiendan, qué necesitan y qué riesgo queda.
 
-_(tu mensaje)_
+En la semana del 16 de noviembre el modelo de fraude dejó pasar 55 de 76 fraudes, cuando antes dejaba pasar unos 18. Esa semana el fraude y las revisiones costaron 2359 dólares, 2.7 veces una semana normal de 867. Recomendamos reentrenar el modelo con los pagos recientes. Necesitamos su aprobación para usar los contracargos de noviembre y una semana del equipo. Si no se hace nada, un mes así costaría unos 5968 dólares más que uno normal.
 
 **Respuesta 3:** el costo de 40 dólares por fraude no detectado es una suposición de la Semana 11. ¿Dónde lo dirías, en el mensaje ejecutivo o en el técnico? ¿Qué pasa con tu recomendación si el costo real fuera la mitad?
 
-_(tu respuesta)_
+Lo diría en el técnico, junto a cómo se calculó, y en el ejecutivo solo aclararía que el costo es una estimación. Si el costo real fuera la mitad, el costo de esa semana bajaría a unos 1259 dólares, todavía bastante más que una semana normal, así que la recomendación de reentrenar se mantiene.
 
 ## Ejercicio 3: los resultados de tu proyecto, dos veces
 
 Usa tu proyecto en [`psets/proyecto/`](../../psets/README.md). Esta vez no hay plantilla.
+
+Mi proyecto es Ecobici, con la muestra de un mes (agosto 2026). Las dos diapositivas salen de [proyecto/diapositivas.py](./proyecto/diapositivas.py), que guarda [proyecto/resultados_tecnico.pdf](./proyecto/resultados_tecnico.pdf) y [proyecto/resultados_ejecutivo.pdf](./proyecto/resultados_ejecutivo.pdf).
 
 ### Entregable 1: `docs/resultados_tecnico.pdf`
 
@@ -106,11 +124,11 @@ Puedes armar las dos diapositivas en lo que prefieras (Google Slides, PowerPoint
 
 **¿Qué número de tu proyecto usaste en la versión ejecutiva que no aparece en la técnica? ¿De dónde salió?**
 
-_(tu respuesta)_
+Los avisos falsos: la regla de la última hora da 3462 avisos que no hacían falta en la última semana de agosto y el modelo 1335, un 61 % menos. Salió de contar, en los días de prueba, las franjas en que cada uno anuncia 8 salidas o más y al final salen menos de 10. Para quien decide eso son viajes del camión que se ahorra.
 
 **¿Qué limitación dejaste en las dos versiones, y cómo la dijiste en cada una?**
 
-_(tu respuesta)_
+Que no hay datos de cuántas bicis tiene cada estación y que se probó con un solo mes. En la técnica dije que no distingue poca demanda de una estación vacía. En la ejecutiva dije que el modelo no sabe si una estación está vacía y que se probó con un solo mes de datos.
 
 ## Antes de la próxima sesión
 
@@ -118,4 +136,4 @@ _(tu respuesta)_
 
 Hoy escribiste "qué no hace el modelo" en una diapositiva. Ahora imagina que sí lo hace mal: ¿bajo qué condición apagarías el modelo de tu proyecto, y quién tendría que enterarse?
 
-_(tu respuesta)_
+Lo apagaría si durante varios días seguidos se equivoca más que la regla de la última hora, porque ahí ya no aporta nada. Volvería a usar la regla mientras se reentrena. Tendría que enterarse el equipo de rebalanceo, que planifica con esas predicciones, y quien aprobó usar el modelo.

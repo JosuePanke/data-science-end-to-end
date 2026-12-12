@@ -30,11 +30,11 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué tres cosas hay que versionar en un proyecto de machine learning, y con qué herramienta versiona el autor cada una?**
 
-_(tu respuesta)_
+Hay que versionar el código, los datos y el modelo. El código se versiona con Git. Los datos y los modelos, que son archivos grandes, con una herramienta como DVC, que guarda los archivos aparte y deja en Git solo una referencia. Los experimentos y modelos también se pueden registrar con MLflow, como hicimos en el laboratorio.
 
 **¿Por qué no alcanza con Git para versionar los datos?**
 
-_(tu respuesta)_
+Porque Git está pensado para archivos de texto chicos. Los datos suelen pesar mucho, como la muestra de bicis de 60 MB, y cada cambio guardaría una copia completa en el historial. El repositorio se volvería pesado y lento, y muchas plataformas ni siquiera aceptan archivos tan grandes.
 
 ## Pregunta de apertura
 

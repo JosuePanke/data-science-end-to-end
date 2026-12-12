@@ -16,11 +16,11 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿por qué no alcanza con vigilar la salud y el volumen de peticiones del servicio? ¿Qué hay que medir además?**
 
-_(tu respuesta)_
+Porque un modelo puede responder rápido y sin errores y aun así predecir mal. Las métricas de sistema solo dicen que el servicio está vivo. Además hay que medir el desempeño del modelo, comparando sus predicciones con lo que pasó de verdad, y cómo cambian los datos que llegan.
 
 **El artículo dice que la verdad (ground truth) a veces llega con demora, o no llega. ¿Qué propone medir mientras tanto?**
 
-_(tu respuesta)_
+Medir lo que sí se conoce al momento: cómo cambian los datos de entrada y cómo cambian las predicciones. Si se mueven mucho respecto a lo normal, es una señal de que algo puede estar mal, aunque todavía no se sepa el error.
 
 ## Pregunta de apertura
 
